@@ -1,0 +1,21 @@
+# Visual Studio
+.vs/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# Compilación
+[Bb]in/
+[Oo]bj/
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+
+# Paquetes NuGet (se restauran solos al compilar)
+packages/
+*.nupkg
+
+# Archivos temporales de Word
+~$*
