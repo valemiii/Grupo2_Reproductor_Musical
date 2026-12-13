@@ -1,8 +1,11 @@
 ﻿using System;
+using System.Diagnostics;
 using System.Drawing;
 using System.Windows.Forms;
 using Grupo2ReproductorMusical.Audio;
+using Grupo2ReproductorMusical.Efectos;
 using Grupo2ReproductorMusical.Graficos;
+using Grupo2ReproductorMusical.Modelos;
 
 namespace Grupo2ReproductorMusical
 {
@@ -15,6 +18,9 @@ namespace Grupo2ReproductorMusical
         private Bitmap imagen;
         private Paleta paleta = Paleta.Neon();
         private readonly ReproductorAudio reproductor = new ReproductorAudio();
+        private readonly AnalizadorAudio analizador = new AnalizadorAudio();
+        private readonly float[] muestras = new float[ReproductorAudio.TamanoMuestras];
+        private readonly Stopwatch reloj = Stopwatch.StartNew();
 
         public Form1()
         {
@@ -27,12 +33,23 @@ namespace Grupo2ReproductorMusical
             lienzo = new Lienzo(picLienzo.Width, picLienzo.Height);
             imagen = new Bitmap(picLienzo.Width, picLienzo.Height, System.Drawing.Imaging.PixelFormat.Format32bppArgb);
             picLienzo.Image = imagen;
+            CargarEfectos();
             cmbPaleta.Items.Add(paleta);
             cmbPaleta.SelectedIndex = 0;
             lienzo.Limpiar(paleta.Fondo);
             lienzo.CopiarABitmap(imagen);
             picLienzo.Invalidate();
             tmrAnimacion.Start();
+        }
+
+        /// <summary>
+        /// Llena la lista de efectos. Cada elemento es un objeto de una clase hija de Efecto.
+        /// </summary>
+        private void CargarEfectos()
+        {
+            cmbEfecto.Items.Add(new EfectoFormaOnda());
+            cmbEfecto.Items.Add(new EfectoEspectro());
+            cmbEfecto.SelectedIndex = 0;
         }
 
         // ---------------- Reproductor ----------------
@@ -96,6 +113,25 @@ namespace Grupo2ReproductorMusical
         private void tmrAnimacion_Tick(object sender, EventArgs e)
         {
             lblInfo.Text = FormatoTiempo(reproductor.Posicion) + " / " + FormatoTiempo(reproductor.Duracion);
+
+            // 1. Se leen las últimas muestras y se analizan.
+            reproductor.ObtenerMuestras(muestras);
+            DatosAudio datos = analizador.Analizar(muestras, reproductor.FrecuenciaMuestreo);
+
+            // 2. Se borra el lienzo y el efecto elegido dibuja el cuadro.
+            lienzo.Limpiar(paleta.Fondo);
+            Efecto efecto = cmbEfecto.SelectedItem as Efecto;
+            if (efecto != null)
+            {
+                efecto.Dibujar(lienzo, datos, paleta, reloj.Elapsed.TotalSeconds);
+            }
+
+            // 3. Se copia el resultado a la pantalla.
+            lienzo.CopiarABitmap(imagen);
+            picLienzo.Invalidate();
+
+            lblInfo.Text = lblInfo.Text + "  |  Amp " + datos.Amplitud.ToString("0.00")
+                + "  |  " + datos.FrecuenciaDominante.ToString("0") + " Hz";
         }
 
         private string FormatoTiempo(TimeSpan t)

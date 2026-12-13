@@ -50,8 +50,12 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Algoritmos\Lineas.cs" />
+    <Compile Include="Audio\AnalizadorAudio.cs" />
     <Compile Include="Audio\CapturadorMuestras.cs" />
     <Compile Include="Audio\ReproductorAudio.cs" />
+    <Compile Include="Efectos\Efecto.cs" />
+    <Compile Include="Efectos\EfectoEspectro.cs" />
+    <Compile Include="Efectos\EfectoFormaOnda.cs" />
     <Compile Include="Form1.Designer.cs">
       <DependentUpon>Form1.cs</DependentUpon>
     </Compile>
@@ -60,6 +64,7 @@
     </Compile>
     <Compile Include="Graficos\Lienzo.cs" />
     <Compile Include="Graficos\Paleta.cs" />
+    <Compile Include="Modelos\DatosAudio.cs" />
     <Compile Include="Modelos\Punto2D.cs" />
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
