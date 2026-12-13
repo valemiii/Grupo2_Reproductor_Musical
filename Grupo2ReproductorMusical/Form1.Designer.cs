@@ -80,6 +80,7 @@
             this.btnAbrir.TabIndex = 0;
             this.btnAbrir.Text = "Abrir archivo";
             this.btnAbrir.UseVisualStyleBackColor = true;
+            this.btnAbrir.Click += new System.EventHandler(this.btnAbrir_Click);
             //
             // btnReproducir
             //
@@ -89,6 +90,7 @@
             this.btnReproducir.TabIndex = 1;
             this.btnReproducir.Text = "Reproducir";
             this.btnReproducir.UseVisualStyleBackColor = true;
+            this.btnReproducir.Click += new System.EventHandler(this.btnReproducir_Click);
             //
             // btnPausar
             //
@@ -98,6 +100,7 @@
             this.btnPausar.TabIndex = 2;
             this.btnPausar.Text = "Pausar";
             this.btnPausar.UseVisualStyleBackColor = true;
+            this.btnPausar.Click += new System.EventHandler(this.btnPausar_Click);
             //
             // btnDetener
             //
@@ -107,6 +110,7 @@
             this.btnDetener.TabIndex = 3;
             this.btnDetener.Text = "Detener";
             this.btnDetener.UseVisualStyleBackColor = true;
+            this.btnDetener.Click += new System.EventHandler(this.btnDetener_Click);
             //
             // lblVolumenTitulo
             //
@@ -127,6 +131,7 @@
             this.trkVolumen.TabIndex = 5;
             this.trkVolumen.TickStyle = System.Windows.Forms.TickStyle.None;
             this.trkVolumen.Value = 80;
+            this.trkVolumen.Scroll += new System.EventHandler(this.trkVolumen_Scroll);
             //
             // lblVolumen
             //
@@ -234,6 +239,7 @@
             // tmrAnimacion
             //
             this.tmrAnimacion.Interval = 33;
+            this.tmrAnimacion.Tick += new System.EventHandler(this.tmrAnimacion_Tick);
             //
             // Form1
             //
@@ -247,6 +253,7 @@
             this.Name = "Form1";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "Grupo 2 - Reproductor Musical";
+            this.FormClosing += new System.Windows.Forms.FormClosingEventHandler(this.Form1_FormClosing);
             this.Load += new System.EventHandler(this.Form1_Load);
             this.pnlControles.ResumeLayout(false);
             this.pnlControles.PerformLayout();
