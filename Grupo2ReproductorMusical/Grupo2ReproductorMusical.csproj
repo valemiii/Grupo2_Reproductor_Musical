@@ -51,6 +51,7 @@
   <ItemGroup>
     <Compile Include="Algoritmos\Circulos.cs" />
     <Compile Include="Algoritmos\Lineas.cs" />
+    <Compile Include="Algoritmos\Relleno.cs" />
     <Compile Include="Audio\AnalizadorAudio.cs" />
     <Compile Include="Audio\CapturadorMuestras.cs" />
     <Compile Include="Audio\ReproductorAudio.cs" />
