@@ -53,11 +53,13 @@
     <Compile Include="Algoritmos\Lineas.cs" />
     <Compile Include="Algoritmos\Recorte.cs" />
     <Compile Include="Algoritmos\Relleno.cs" />
+    <Compile Include="Algoritmos\Transformaciones2D.cs" />
     <Compile Include="Audio\AnalizadorAudio.cs" />
     <Compile Include="Audio\CapturadorMuestras.cs" />
     <Compile Include="Audio\ReproductorAudio.cs" />
     <Compile Include="Efectos\Efecto.cs" />
     <Compile Include="Efectos\EfectoEspectro.cs" />
+    <Compile Include="Efectos\EfectoFiguras.cs" />
     <Compile Include="Efectos\EfectoFormaOnda.cs" />
     <Compile Include="Form1.Designer.cs">
       <DependentUpon>Form1.cs</DependentUpon>

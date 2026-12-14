@@ -2,6 +2,7 @@
 using System.Diagnostics;
 using System.Drawing;
 using System.Windows.Forms;
+using Grupo2ReproductorMusical.Algoritmos;
 using Grupo2ReproductorMusical.Audio;
 using Grupo2ReproductorMusical.Efectos;
 using Grupo2ReproductorMusical.Graficos;
@@ -49,6 +50,7 @@ namespace Grupo2ReproductorMusical
         {
             cmbEfecto.Items.Add(new EfectoFormaOnda());
             cmbEfecto.Items.Add(new EfectoEspectro());
+            cmbEfecto.Items.Add(new EfectoFiguras());
             cmbEfecto.SelectedIndex = 0;
         }
 
@@ -105,6 +107,36 @@ namespace Grupo2ReproductorMusical
             lblVolumen.Text = trkVolumen.Value + " %";
         }
 
+        // ---------------- Recorte ----------------
+
+        private void chkRecorte_CheckedChanged(object sender, EventArgs e)
+        {
+            lienzo.ConfigurarRecorte(chkRecorte.Checked, trkMargen.Value);
+        }
+
+        private void trkMargen_Scroll(object sender, EventArgs e)
+        {
+            lblMargen.Text = "Margen: " + trkMargen.Value;
+            lienzo.ConfigurarRecorte(chkRecorte.Checked, trkMargen.Value);
+        }
+
+        /// <summary>
+        /// Dibuja el borde de la ventana de recorte para que se vea el límite.
+        /// </summary>
+        private void DibujarBordeVentana()
+        {
+            if (!lienzo.RecorteActivo)
+            {
+                return;
+            }
+            Rectangle v = lienzo.Ventana;
+            Color color = Color.Gray;
+            Lineas.Bresenham(lienzo, v.Left, v.Top, v.Right - 1, v.Top, color);
+            Lineas.Bresenham(lienzo, v.Right - 1, v.Top, v.Right - 1, v.Bottom - 1, color);
+            Lineas.Bresenham(lienzo, v.Right - 1, v.Bottom - 1, v.Left, v.Bottom - 1, color);
+            Lineas.Bresenham(lienzo, v.Left, v.Bottom - 1, v.Left, v.Top, color);
+        }
+
         // ---------------- Animación ----------------
 
         /// <summary>
@@ -125,6 +157,7 @@ namespace Grupo2ReproductorMusical
             {
                 efecto.Dibujar(lienzo, datos, paleta, reloj.Elapsed.TotalSeconds);
             }
+            DibujarBordeVentana();
 
             // 3. Se copia el resultado a la pantalla.
             lienzo.CopiarABitmap(imagen);

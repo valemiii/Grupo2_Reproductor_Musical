@@ -196,6 +196,7 @@
             this.chkRecorte.TabIndex = 12;
             this.chkRecorte.Text = "Activar recorte";
             this.chkRecorte.UseVisualStyleBackColor = true;
+            this.chkRecorte.CheckedChanged += new System.EventHandler(this.chkRecorte_CheckedChanged);
             //
             // lblMargen
             //
@@ -217,6 +218,7 @@
             this.trkMargen.TabIndex = 14;
             this.trkMargen.TickStyle = System.Windows.Forms.TickStyle.None;
             this.trkMargen.Value = 80;
+            this.trkMargen.Scroll += new System.EventHandler(this.trkMargen_Scroll);
             //
             // lblInfo
             //
