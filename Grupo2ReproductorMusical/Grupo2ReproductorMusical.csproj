@@ -49,6 +49,7 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Algoritmos\Circulos.cs" />
     <Compile Include="Algoritmos\Lineas.cs" />
     <Compile Include="Audio\AnalizadorAudio.cs" />
     <Compile Include="Audio\CapturadorMuestras.cs" />
