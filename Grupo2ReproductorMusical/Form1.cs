@@ -35,8 +35,7 @@ namespace Grupo2ReproductorMusical
             imagen = new Bitmap(picLienzo.Width, picLienzo.Height, System.Drawing.Imaging.PixelFormat.Format32bppArgb);
             picLienzo.Image = imagen;
             CargarEfectos();
-            cmbPaleta.Items.Add(paleta);
-            cmbPaleta.SelectedIndex = 0;
+            CargarPaletas();
             lienzo.Limpiar(paleta.Fondo);
             lienzo.CopiarABitmap(imagen);
             picLienzo.Invalidate();
@@ -54,6 +53,24 @@ namespace Grupo2ReproductorMusical
             cmbEfecto.Items.Add(new EfectoCurvas());
             cmbEfecto.Items.Add(new EfectoCubo3D());
             cmbEfecto.SelectedIndex = 0;
+        }
+
+        private void CargarPaletas()
+        {
+            foreach (Paleta p in Paleta.Todas())
+            {
+                cmbPaleta.Items.Add(p);
+            }
+            cmbPaleta.SelectedIndex = 0;
+        }
+
+        private void cmbPaleta_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            Paleta elegida = cmbPaleta.SelectedItem as Paleta;
+            if (elegida != null)
+            {
+                paleta = elegida;
+            }
         }
 
         // ---------------- Reproductor ----------------

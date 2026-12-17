@@ -52,5 +52,43 @@ namespace Grupo2ReproductorMusical.Graficos
             return new Paleta("Neón", Color.FromArgb(10, 10, 25),
                 new Color[] { Color.FromArgb(0, 200, 255), Color.FromArgb(180, 0, 255), Color.FromArgb(255, 0, 150) });
         }
+
+        public static Paleta Fuego()
+        {
+            return new Paleta("Fuego", Color.FromArgb(20, 5, 0),
+                new Color[] { Color.FromArgb(150, 0, 0), Color.FromArgb(255, 120, 0), Color.FromArgb(255, 230, 80) });
+        }
+
+        public static Paleta Oceano()
+        {
+            return new Paleta("Océano", Color.FromArgb(0, 15, 30),
+                new Color[] { Color.FromArgb(0, 80, 160), Color.FromArgb(0, 180, 200), Color.FromArgb(180, 255, 240) });
+        }
+
+        public static Paleta Bosque()
+        {
+            return new Paleta("Bosque", Color.FromArgb(5, 20, 10),
+                new Color[] { Color.FromArgb(30, 120, 40), Color.FromArgb(120, 200, 60), Color.FromArgb(240, 240, 120) });
+        }
+
+        public static Paleta Arcoiris()
+        {
+            return new Paleta("Arcoíris", Color.FromArgb(15, 15, 15),
+                new Color[] { Color.Red, Color.Orange, Color.Yellow, Color.Lime, Color.DeepSkyBlue, Color.Violet });
+        }
+
+        /// <summary>
+        /// Lista de paletas para el ComboBox de personalización.
+        /// </summary>
+        public static List<Paleta> Todas()
+        {
+            List<Paleta> lista = new List<Paleta>();
+            lista.Add(Neon());
+            lista.Add(Fuego());
+            lista.Add(Oceano());
+            lista.Add(Bosque());
+            lista.Add(Arcoiris());
+            return lista;
+        }
     }
 }

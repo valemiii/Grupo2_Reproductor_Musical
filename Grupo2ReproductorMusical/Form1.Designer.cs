@@ -186,6 +186,7 @@
             this.cmbPaleta.Name = "cmbPaleta";
             this.cmbPaleta.Size = new System.Drawing.Size(120, 21);
             this.cmbPaleta.TabIndex = 11;
+            this.cmbPaleta.SelectedIndexChanged += new System.EventHandler(this.cmbPaleta_SelectedIndexChanged);
             //
             // chkRecorte
             //
