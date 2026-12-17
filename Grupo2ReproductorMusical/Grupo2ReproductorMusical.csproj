@@ -50,10 +50,12 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Algoritmos\Circulos.cs" />
+    <Compile Include="Algoritmos\Curvas.cs" />
     <Compile Include="Algoritmos\Lineas.cs" />
     <Compile Include="Algoritmos\Recorte.cs" />
     <Compile Include="Algoritmos\Relleno.cs" />
     <Compile Include="Algoritmos\Transformaciones2D.cs" />
+    <Compile Include="Algoritmos\Transformaciones3D.cs" />
     <Compile Include="Audio\AnalizadorAudio.cs" />
     <Compile Include="Audio\CapturadorMuestras.cs" />
     <Compile Include="Audio\ReproductorAudio.cs" />
@@ -71,6 +73,7 @@
     <Compile Include="Graficos\Paleta.cs" />
     <Compile Include="Modelos\DatosAudio.cs" />
     <Compile Include="Modelos\Punto2D.cs" />
+    <Compile Include="Modelos\Punto3D.cs" />
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
