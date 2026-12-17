@@ -51,6 +51,8 @@ namespace Grupo2ReproductorMusical
             cmbEfecto.Items.Add(new EfectoFormaOnda());
             cmbEfecto.Items.Add(new EfectoEspectro());
             cmbEfecto.Items.Add(new EfectoFiguras());
+            cmbEfecto.Items.Add(new EfectoCurvas());
+            cmbEfecto.Items.Add(new EfectoCubo3D());
             cmbEfecto.SelectedIndex = 0;
         }
 

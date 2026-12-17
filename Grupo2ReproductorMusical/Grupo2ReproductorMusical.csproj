@@ -60,6 +60,8 @@
     <Compile Include="Audio\CapturadorMuestras.cs" />
     <Compile Include="Audio\ReproductorAudio.cs" />
     <Compile Include="Efectos\Efecto.cs" />
+    <Compile Include="Efectos\EfectoCubo3D.cs" />
+    <Compile Include="Efectos\EfectoCurvas.cs" />
     <Compile Include="Efectos\EfectoEspectro.cs" />
     <Compile Include="Efectos\EfectoFiguras.cs" />
     <Compile Include="Efectos\EfectoFormaOnda.cs" />
